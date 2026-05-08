@@ -1,13 +1,35 @@
 "use client";
 
-import { useEffect, Suspense } from "react";
+import { Suspense, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { Footer } from "@/components/footer";
 import { HeroHeader } from "@/components/header";
-import { PromoBanner } from "@/components/promo-banner";
 import { RepoAnalyzer } from "@/components/repo-analyzer";
 import { useAnalysis } from "@/hooks/use-analysis";
-import { Github, Sparkles } from "lucide-react";
+import { Brain, GitBranch, Network, SearchCode } from "lucide-react";
+
+const featureHighlights = [
+  {
+    icon: SearchCode,
+    title: "Codebase briefing",
+    description: "Surface the structure, intent, and hotspots of unfamiliar repositories.",
+  },
+  {
+    icon: GitBranch,
+    title: "Architecture map",
+    description: "Move from files to systems with generated architecture and data-flow views.",
+  },
+  {
+    icon: Network,
+    title: "Dependency navigation",
+    description: "Trace relationships and understand how modules connect before you change code.",
+  },
+  {
+    icon: Brain,
+    title: "AI engineering context",
+    description: "Get prioritized insights that help you onboard without reading every file first.",
+  },
+];
 
 function HomeContent() {
   const searchParams = useSearchParams();
@@ -22,121 +44,55 @@ function HomeContent() {
     }
   }, [searchParams, analyze]);
 
-  // After Polar checkout success, sync subscription and reload to reflect Pro
-  useEffect(() => {
-    if (searchParams.get("upgrade") === "success") {
-      // Remove the query params from URL immediately
-      const url = new URL(window.location.href);
-      url.searchParams.delete("upgrade");
-      url.searchParams.delete("customer_session_token");
-      window.history.replaceState({}, "", url.pathname);
-
-      // Sync with retries — Polar may take a moment to activate the subscription
-      const trySync = async (attempt = 1): Promise<void> => {
-        const res = await fetch("/api/polar/sync", { method: "POST" });
-        const data = await res.json();
-        console.log(`Polar sync attempt ${attempt}:`, data);
-
-        if (data.plan === "pro") {
-          window.location.reload();
-          return;
-        }
-
-        // Retry up to 3 times with increasing delay
-        if (attempt < 3) {
-          await new Promise((r) => setTimeout(r, attempt * 2000));
-          return trySync(attempt + 1);
-        }
-
-        // Final fallback — reload anyway (webhook may have updated it)
-        window.location.reload();
-      };
-
-      // Wait 1.5s before first attempt to let Polar process
-      setTimeout(() => {
-        trySync().catch((err) => console.error("Polar sync failed:", err));
-      }, 1500);
-    }
-  }, [searchParams]);
-
   return (
-    <div className="w-full relative jetbrains-mono">
-      {/* Promo Banner — above everything including the navbar */}
-      <PromoBanner />
-
-      <div className="fixed inset-0 w-full h-full pointer-events-none -z-10">
-        <div className="fixed inset-0 -z-10">
-          {/* Base gradient */}
-          <div className="absolute inset-0 bg-linear-to-b from-background via-background to-primary/2" />
-
-          {/* Subtle top glow */}
-          <div className="absolute -top-1/4 left-1/2 -translate-x-1/2 w-full max-w-3xl aspect-square bg-primary/5 rounded-full blur-[150px]" />
-
-          {/* Vignette */}
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,var(--background)_80%)]" />
-        </div>
+    <div className="relative min-h-screen w-full overflow-hidden bg-background text-foreground">
+      <div className="fixed inset-0 -z-10 pointer-events-none">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(34,211,238,0.18),transparent_32%),linear-gradient(180deg,rgba(5,10,18,0.2),transparent_44%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:48px_48px] opacity-25" />
+        <div className="absolute inset-x-0 top-0 h-96 bg-linear-to-b from-primary/10 to-transparent blur-3xl" />
       </div>
 
-      {/* Main Content */}
-      <main className="flex flex-col relative">
-        {/* Header */}
+      <main className="relative flex min-h-screen flex-col">
         <div className="pb-24">
           <HeroHeader />
         </div>
-        <div className="flex justify-center">
-          <div className="relative rounded-full py-3 transition-colors flex flex-col items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-[10px] font-medium text-primary">
-              <Github size={13} />Proudly Open Source Software!
-            </span>
-          </div>
-        </div>
 
-        {/* Hero Section */}
-        <section className="relative flex-1">
-          <div className="mx-auto px-2 sm:px-4 lg:px-5">
-            <div className="flex flex-col items-center py-6">
-              {/* py-16 sm:py-16 lg:py-20 */}
-              {/* Heading */}
-              <div className="instrument-serif flex flex-col gap-2 px-6 lg:text-7xl md:text-5xl text-4xl">
-                <h1 className="dark:text-white/30 text-secondary-foreground/50">
-                  Understand{" "}
-                  <span className="dark:text-white text-secondary-foreground">
-                    Any
-                  </span>{" "}
-                  Codebase
-                </h1>
-                <h2 className="dark:text-white/30 -mt-1 text-secondary-foreground/50">
-                  
-                  <span className="relative inline-block">
-                    <span className="dark:text-white text-secondary-foreground relative z-10">
-                      In Seconds
-                    </span>
-                    
-                    {/* Unsymmetrical Underline SVG */}
-                    <svg
-                      className="absolute -bottom-2 w-full lg:h-3 h-1 left-0 text-primary z-0"
-                      viewBox="0 0 100 10"
-                      preserveAspectRatio="none"
-                    >
-                      <path
-                        d="M2 5.5C15 3.5 45 2.5 60 4.5C75 6.5 90 8 98 5"
-                        stroke="currentColor"
-                        strokeWidth="3"
-                        fill="none"
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                  </span>
-                  {" "},{" "}Not in Hours.
-                </h2>
+        <section className="flex-1 px-4 pb-16 pt-6 sm:px-6 lg:px-8" id="analyze">
+          <div className="mx-auto flex max-w-6xl flex-col items-center">
+            <div className="max-w-4xl text-center">
+              <div className="mb-5 inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-medium text-primary shadow-[0_0_36px_rgba(34,211,238,0.14)]">
+                AI onboarding workspace
               </div>
+              <h1 className="text-balance text-4xl font-semibold tracking-normal text-foreground sm:text-6xl lg:text-7xl">
+                CodeAtlas
+              </h1>
+              <p className="mx-auto mt-4 max-w-2xl text-balance text-lg text-muted-foreground sm:text-xl">
+                Navigate any codebase in minutes.
+              </p>
+              <p className="mx-auto mt-4 max-w-3xl text-sm leading-6 text-muted-foreground/80 sm:text-base">
+                Drop in a public GitHub repository and get an AI-generated workspace for architecture, dependencies, file structure, and engineering insights.
+              </p>
             </div>
 
-            {/* Analyzer Component Container */}
-            <div className="relative pb-16 sm:pb-20 lg:pb-24">
-              <div className="relative mx-auto max-w-4xl">
-                <RepoAnalyzer />
-              </div>
+            <div className="mt-10 w-full max-w-4xl">
+              <RepoAnalyzer />
+            </div>
+
+            <div id="features" className="mt-14 grid w-full grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {featureHighlights.map(({ icon: Icon, title, description }) => (
+                <div
+                  key={title}
+                  className="group rounded-lg border border-white/10 bg-card/55 p-4 backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/25 hover:bg-card/80 hover:shadow-[0_0_32px_rgba(34,211,238,0.08)]"
+                >
+                  <div className="mb-4 flex size-9 items-center justify-center rounded-md border border-primary/20 bg-primary/10 text-primary">
+                    <Icon className="size-4" />
+                  </div>
+                  <h2 className="text-sm font-medium text-foreground">{title}</h2>
+                  <p className="mt-2 text-xs leading-5 text-muted-foreground">
+                    {description}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </section>

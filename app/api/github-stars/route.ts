@@ -3,11 +3,11 @@ import { NextResponse } from "next/server";
 export async function GET() {
   try {
     const response = await fetch(
-      "https://api.github.com/repos/OssiumOfficial/repolyze",
+      "https://api.github.com/repos/vercel/next.js",
       {
         headers: {
           Accept: "application/vnd.github.v3+json",
-          "User-Agent": "Repolyze-App",
+          "User-Agent": "CodeAtlas-App",
           // Don't use auth for public repo stars to avoid token issues
         },
         // Revalidate every hour (3600 seconds)

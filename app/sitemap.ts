@@ -1,6 +1,6 @@
 import { MetadataRoute } from "next";
 
-const BASE_URL = "https://repolyze.ossium.live";
+const BASE_URL = "https://codeatlas.dev";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

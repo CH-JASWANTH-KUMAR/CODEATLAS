@@ -1,15 +1,15 @@
 <div align="center">
-  <img src="public/repolyze-banner-trans.png" alt="Repolyze Logo" width="300" height="150" />
+  <img src="public/CodeAtlas-banner-trans.png" alt="CodeAtlas Logo" width="300" height="150" />
   
   # 
   ### Understand Any Codebase in Seconds
   
   AI insights on your GitHub repo - understand quality, design, security, and improvement opportunities in seconds.
 
-  **Now owned and maintained by Ossium**
+  **Now owned and maintained by CodeAtlas**
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Visit_Site-black?style=for-the-badge)](https://repolyze.ossium.live)
-[![GitHub Stars](https://img.shields.io/github/stars/OssiumOfficial/Repolyze?style=for-the-badge&logo=github&color=yellow)](https://github.com/OssiumOfficial/Repolyze)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Visit_Site-black?style=for-the-badge)](https://CodeAtlas.CodeAtlas.live)
+[![GitHub Stars](https://img.shields.io/github/stars/CodeAtlas/CodeAtlas?style=for-the-badge&logo=github&color=yellow)](https://github.com/CodeAtlas/CodeAtlas)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](./LICENSE)
 [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg?style=for-the-badge)](./CODE_OF_CONDUCT.md)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_A_Coffee-Support-orange?style=for-the-badge&logo=buy-me-a-coffee&logoColor=white)](https://www.buymeacoffee.com/manixh)
@@ -44,7 +44,7 @@
 
 ### 🔹 Repository Score Image
 
-<img src="public/Repolyze-the-algorithm-main.png" alt="Repository Score" width="750" />
+<img src="public/CodeAtlas-the-algorithm-main.png" alt="Repository Score" width="750" />
 
 </div>
 
@@ -52,9 +52,9 @@
 
 ## About
 
-**Repolyze** is an open-source tool that leverages AI to analyze GitHub repositories instantly. Whether you're evaluating a new library, onboarding to a codebase, or auditing your own project, Repolyze provides comprehensive insights in seconds.
+**CodeAtlas** is an open-source tool that leverages AI to analyze GitHub repositories instantly. Whether you're evaluating a new library, onboarding to a codebase, or auditing your own project, CodeAtlas provides comprehensive insights in seconds.
 
-### Why Repolyze?
+### Why CodeAtlas?
 
 | Benefit                | Description                                         |
 | ---------------------- | --------------------------------------------------- |
@@ -126,8 +126,8 @@ npm install -g pnpm
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/OssiumOfficial/Repolyze.git
-cd Repolyze
+git clone https://github.com/CodeAtlas/CodeAtlas.git
+cd CodeAtlas
 
 # 2. Install dependencies
 pnpm install
@@ -209,7 +209,7 @@ CACHE_TTL=3600
 ## 📁 Project Structure
 
 ```
-Repolyze/
+CodeAtlas/
 ├── app/
 │   ├── api/
 │   │   ├── analyze/
@@ -282,7 +282,7 @@ Repolyze/
 ├── public/
 │   ├── icon.svg                      # App icon
 │   ├── og-image.png                  # Open Graph image for social sharing
-│   └── Repolyze-showcase.png        # README showcase image
+│   └── CodeAtlas-showcase.png        # README showcase image
 │
 ├── .env.example                      # Environment variables template
 ├── .env.local                        # Local environment variables (git-ignored)
@@ -467,7 +467,7 @@ GET /api/branches?repo=owner/repo
 **cURL:**
 
 ```bash
-curl -X POST https://repolyze.ossium.live/api/analyze \
+curl -X POST https://CodeAtlas.CodeAtlas.live/api/analyze \
   -H "Content-Type: application/json" \
   -d '{"repoUrl": "https://github.com/vercel/next.js", "branch": "canary"}'
 ```
@@ -529,8 +529,8 @@ We welcome contributions from everyone! Here's how you can help:
 
 | Type                    | Description                                                                                               |
 | ----------------------- | --------------------------------------------------------------------------------------------------------- |
-| 🐛 **Bug Reports**      | Found a bug? [Open an issue](https://github.com/OssiumOfficial/Repolyze/issues/new?template=bug_report.md)    |
-| 💡 **Feature Requests** | Have an idea? [Start a discussion](https://github.com/OssiumOfficial/Repolyze/discussions/new?category=ideas) |
+| 🐛 **Bug Reports**      | Found a bug? [Open an issue](https://github.com/CodeAtlas/CodeAtlas/issues/new?template=bug_report.md)    |
+| 💡 **Feature Requests** | Have an idea? [Start a discussion](https://github.com/CodeAtlas/CodeAtlas/discussions/new?category=ideas) |
 | 📝 **Documentation**    | Help improve our docs                                                                                     |
 | 🔧 **Code**             | Submit bug fixes or new features                                                                          |
 | 🎨 **Design**           | Improve UI/UX                                                                                             |
@@ -541,11 +541,11 @@ We welcome contributions from everyone! Here's how you can help:
 # 1. Fork the repository on GitHub
 
 # 2. Clone your fork
-git clone https://github.com/YOUR_USERNAME/Repolyze.git
-cd Repolyze
+git clone https://github.com/YOUR_USERNAME/CodeAtlas.git
+cd CodeAtlas
 
 # 3. Add upstream remote
-git remote add upstream https://github.com/OssiumOfficial/Repolyze.git
+git remote add upstream https://github.com/CodeAtlas/CodeAtlas.git
 
 # 4. Create a feature branch
 git checkout -b feature/amazing-feature
@@ -638,16 +638,16 @@ When opening an issue, please include:
 ## ❓ FAQ
 
 <details>
-<summary><b>Is Repolyze free to use?</b></summary>
+<summary><b>Is CodeAtlas free to use?</b></summary>
 
-Yes! Repolyze is completely free and open source under the MIT license.
+Yes! CodeAtlas is completely free and open source under the MIT license.
 
 </details>
 
 <details>
 <summary><b>Is my code stored anywhere?</b></summary>
 
-No. Repolyze analyzes repositories in real-time and does not store any code. Only analysis results are temporarily cached.
+No. CodeAtlas analyzes repositories in real-time and does not store any code. Only analysis results are temporarily cached.
 
 </details>
 
@@ -661,14 +661,14 @@ Currently, only public repositories are supported. Private repository support is
 <details>
 <summary><b>What languages are supported?</b></summary>
 
-Repolyze can analyze repositories in any programming language including JavaScript, TypeScript, Python, Go, Rust, Java, and more.
+CodeAtlas can analyze repositories in any programming language including JavaScript, TypeScript, Python, Go, Rust, Java, and more.
 
 </details>
 
 <details>
 <summary><b>How accurate is the analysis?</b></summary>
 
-Repolyze uses advanced AI models for analysis. Results should be considered as helpful suggestions rather than absolute assessments.
+CodeAtlas uses advanced AI models for analysis. Results should be considered as helpful suggestions rather than absolute assessments.
 
 </details>
 
@@ -681,7 +681,7 @@ This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) 
 ```
 MIT License
 
-Copyright (c) 2024 Ossium
+Copyright (c) 2024 CodeAtlas
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -711,13 +711,13 @@ Special thanks to these amazing projects:
 
 ### ⭐ Show Your Support
 
-If you find Repolyze useful, please consider giving it a star!
+If you find CodeAtlas useful, please consider giving it a star!
 
-[![Star on GitHub](https://img.shields.io/github/stars/OssiumOfficial/Repolyze?style=for-the-badge&logo=github&label=Star&color=yellow)](https://github.com/OssiumOfficial/Repolyze)
+[![Star on GitHub](https://img.shields.io/github/stars/CodeAtlas/CodeAtlas?style=for-the-badge&logo=github&label=Star&color=yellow)](https://github.com/CodeAtlas/CodeAtlas)
 
 **Share with others:**
 
-[![Share on Twitter](https://img.shields.io/badge/Twitter-1DA1F2?style=for-the-badge&logo=twitter&logoColor=white)](https://twitter.com/intent/tweet?text=Check%20out%20Repolyze%20-%20AI-powered%20GitHub%20repo%20analyzer!&url=https://repolyze.ossium.live)
-[![Share on LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/sharing/share-offsite/?url=https://repolyze.ossium.live)
+[![Share on Twitter](https://img.shields.io/badge/Twitter-1DA1F2?style=for-the-badge&logo=twitter&logoColor=white)](https://twitter.com/intent/tweet?text=Check%20out%20CodeAtlas%20-%20AI-powered%20GitHub%20repo%20analyzer!&url=https://CodeAtlas.CodeAtlas.live)
+[![Share on LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/sharing/share-offsite/?url=https://CodeAtlas.CodeAtlas.live)
 
 </div>

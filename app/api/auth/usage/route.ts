@@ -9,6 +9,15 @@ export async function GET(request: Request) {
 
   const startOfDay = new Date();
   startOfDay.setUTCHours(0, 0, 0, 0);
+  if (!prisma) {
+  return Response.json({
+    authenticated: false,
+    tier: "anonymous",
+    limit: 999,
+    remaining: 999,
+    user: null,
+  });
+}
 
   if (session?.user?.id) {
     // Fetch the user's plan from the database

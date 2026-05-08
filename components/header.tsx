@@ -1,22 +1,13 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
-import { useEffect, useState, useRef } from "react";
-import { cn } from "@/lib/utils";
-import ThemeToggle from "./ui/theme-toggle";
-import RepolyzeLogo from "./icons/Repolyze-logo";
 import Link from "next/link";
-
-import { HugeiconsIcon } from "@hugeicons/react";
-import { GithubIcon } from "@hugeicons/core-free-icons";
-import { Coffee } from "lucide-react";
-import { AuthButton } from "@/components/auth-button";
+import { useEffect, useState } from "react";
+import { Compass, Github } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 export const HeroHeader = () => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [stars, setStars] = useState<number | null>(null);
-  const [displayStars, setDisplayStars] = useState(0);
-  const hasFetched = useRef(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -26,117 +17,42 @@ export const HeroHeader = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  useEffect(() => {
-    if (hasFetched.current) return;
-    hasFetched.current = true;
-
-    const fetchStars = async () => {
-      try {
-        const response = await fetch("/api/github-stars");
-        if (response.ok) {
-          const data = await response.json();
-          setStars(data.stars);
-        }
-      } catch (error) {
-        console.error("Failed to fetch GitHub stars:", error);
-      }
-    };
-
-    fetchStars();
-  }, []);
-
-  // Animate the star count
-  useEffect(() => {
-    if (stars === null) return;
-
-    const duration = 2000; // 2 seconds
-    const steps = 60;
-    const increment = stars / steps;
-    const stepDuration = duration / steps;
-    let current = 0;
-    let step = 0;
-
-    const timer = setInterval(() => {
-      step++;
-      current = Math.min(Math.floor(increment * step), stars);
-      setDisplayStars(current);
-
-      if (current >= stars) {
-        clearInterval(timer);
-      }
-    }, stepDuration);
-
-    return () => clearInterval(timer);
-  }, [stars]);
-
   return (
     <header>
-      <nav className="fixed z-20 w-full px-2">
+      <nav className="fixed z-20 w-full px-3">
         <div
           className={cn(
-            `
-      mx-auto mt-2
-      w-full max-w-6xl
-      px-3 sm:px-4 lg:px-6
-      bg-background/60
-      backdrop-blur-lg
-      rounded-2xl
-      border
-      transition-all duration-300
-      overflow-hidden
-      `,
-            isScrolled && "max-w-4xl px-3 sm:px-4 lg:px-5",
+            "mx-auto mt-3 w-full max-w-6xl rounded-xl border border-white/10 bg-background/70 px-3 shadow-2xl shadow-cyan-950/20 backdrop-blur-xl transition-all duration-300 sm:px-5",
+            isScrolled && "max-w-4xl border-primary/20 bg-background/85",
           )}
         >
-          <div className="flex items-center justify-between gap-2 py-3 lg:py-4">
-            {/* Logo */}
-            <Link href="/" className="flex items-center gap-2 min-w-0">
-              <div className="relative shrink-0">
-                <div className="absolute inset-0 bg-primary/20 blur-lg rounded-full" />
-                <RepolyzeLogo className="relative size-7 sm:size-8 text-primary" />
+          <div className="flex items-center justify-between gap-3 py-3">
+            <Link href="/" className="flex min-w-0 items-center gap-2.5">
+              <div className="relative flex size-8 shrink-0 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 text-primary shadow-[0_0_24px_rgba(34,211,238,0.22)]">
+                <Compass className="size-4" />
               </div>
-              <h2 className="instrument-serif text-lg sm:text-xl md:text-2xl truncate">
-                Repolyze
-              </h2>
+              <div className="min-w-0">
+                <h2 className="truncate text-sm font-semibold tracking-normal text-foreground sm:text-base">
+                  CodeAtlas
+                </h2>
+                <p className="hidden text-[10px] uppercase tracking-[0.18em] text-muted-foreground sm:block">
+                  Architecture Navigator
+                </p>
+              </div>
             </Link>
 
-            {/* Right actions */}
-            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-              <Button asChild variant="outline" size="sm">
-                <Link
-                  href="https://www.buymeacoffee.com/manixh"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1.5"
-                >
-                  <Coffee className="w-4 h-4 text-foreground/70" />
-                  <span className="hidden sm:inline">Donate</span>
-                </Link>
+            <div className="flex items-center gap-2">
+              <Button asChild variant="ghost" size="sm" className="hidden text-muted-foreground hover:text-foreground sm:inline-flex">
+                <a href="#features">Features</a>
               </Button>
-
-              <AuthButton />
-
-              <ThemeToggle />
-
-              <Button asChild variant="outline" size="sm">
-                <Link
-                  href="https://github.com/OssiumOfficial/repolyze"
-                  target="_blank"
-                  rel="noopener noreferrer"
+              <Button asChild variant="outline" size="sm" className="border-primary/20 bg-primary/5 hover:bg-primary/10">
+                <a
+                  href="#analyze"
                   className="flex items-center gap-1.5"
                 >
-                  <HugeiconsIcon
-                    icon={GithubIcon}
-                    className="w-4 h-4 text-foreground/70"
-                    strokeWidth={1.5}
-                  />{" "}
-                  <span className="hidden sm:inline">GitHub</span>
-                  {stars !== null && (
-                    <span className="hidden sm:inline text-xs text-muted-foreground font-normal">
-                      ⭐ {stars.toLocaleString()}
-                    </span>
-                  )}
-                </Link>
+                  <Github className="size-4" />
+                  <span className="hidden sm:inline">Analyze</span>
+                </a>
               </Button>
             </div>
           </div>

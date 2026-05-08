@@ -33,7 +33,7 @@ interface GitHubBranchResponse {
 // Cache headers object to avoid recreation
 const BASE_HEADERS: HeadersInit = {
   Accept: "application/vnd.github.v3+json",
-  "User-Agent": "Repolyze-Analyzer",
+  "User-Agent": "CodeAtlas-Analyzer",
 };
 
 function getHeaders(): HeadersInit {

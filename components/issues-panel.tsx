@@ -385,7 +385,7 @@ function CreateIssueDialog({
 ${description}
 
 ---
-*Created via Repolyze*`;
+*Created via CodeAtlas*`;
 
     const issue: SuggestedIssue = {
       id: `custom-${Date.now()}`,

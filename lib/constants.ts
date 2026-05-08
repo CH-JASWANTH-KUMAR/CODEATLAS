@@ -1,6 +1,6 @@
 // lib/constants.ts
-export const APP_NAME = "Repolyze";
-export const APP_DESCRIPTION = "AI-Powered GitHub Repository Analyzer";
+export const APP_NAME = "CodeAtlas";
+export const APP_DESCRIPTION = "AI-Powered Codebase Navigation Workspace";
 
 export const ANIMATION_DURATION = {
   fast: 0.15,

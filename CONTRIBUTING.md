@@ -1,4 +1,4 @@
-# Contributing to Repolyze
+# Contributing to CodeAtlas
 
 Thanks for your interest in contributing! This guide will help you get started.
 
@@ -6,8 +6,8 @@ Thanks for your interest in contributing! This guide will help you get started.
 
 ```bash
 # 1. Fork and clone
-git clone https://github.com/YOUR_USERNAME/Repolyze.git
-cd Repolyze
+git clone https://github.com/YOUR_USERNAME/CodeAtlas.git
+cd CodeAtlas
 
 # 2. Install dependencies
 pnpm install
@@ -24,7 +24,7 @@ pnpm dev
 
 ### Reporting Bugs
 
-[Open an issue](https://github.com/OssiumOfficial/Repolyze/issues/new) with:
+[Open an issue](https://github.com/CodeAtlas/CodeAtlas/issues/new) with:
 
 - Clear description of the bug
 - Steps to reproduce
@@ -33,7 +33,7 @@ pnpm dev
 
 ### Suggesting Features
 
-[Start a discussion](https://github.com/OssiumOfficial/Repolyze/discussions/new?category=ideas) with:
+[Start a discussion](https://github.com/CodeAtlas/CodeAtlas/discussions/new?category=ideas) with:
 
 - Problem you're trying to solve
 - Proposed solution
@@ -104,13 +104,13 @@ Before submitting:
 
 Look for issues labeled:
 
-- [`good first issue`](https://github.com/OssiumOfficial/Repolyze/labels/good%20first%20issue) - Great for beginners
-- [`help wanted`](https://github.com/OssiumOfficial/Repolyze/labels/help%20wanted) - We need help
+- [`good first issue`](https://github.com/CodeAtlas/CodeAtlas/labels/good%20first%20issue) - Great for beginners
+- [`help wanted`](https://github.com/CodeAtlas/CodeAtlas/labels/help%20wanted) - We need help
 
 ## 💬 Need Help?
 
-- [GitHub Discussions](https://github.com/OssiumOfficial/Repolyze/discussions) - Questions & ideas
-- [Twitter](https://x.com/ossium_inc) - Quick questions
+- [GitHub Discussions](https://github.com/CodeAtlas/CodeAtlas/discussions) - Questions & ideas
+- [Twitter](https://x.com/CodeAtlas_inc) - Quick questions
 
 ---
 

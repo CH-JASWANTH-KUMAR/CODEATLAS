@@ -1,112 +1,31 @@
-import { cn } from "@/lib/utils";
-import { GithubIcon, TwitterIcon } from "lucide-react";
+import { Compass } from "lucide-react";
 import Link from "next/link";
-import RepolyzeLogo from "./icons/Repolyze-logo";
-import { buttonVariants } from "./ui/button";
 
 export function Footer() {
   return (
-    <footer className="relative z-10 bg-background w-full overflow-hidden">
-      <div className="h-px bg-linear-to-r from-transparent via-primary/50 to-transparent" />
-
-      <div className="bg-background/40 backdrop-blur-sm">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row items-start justify-between gap-10 py-10 md:py-12">
-            <div className="space-y-4 max-w-xs">
-              <Link href="/" className="flex items-center gap-2.5 group w-fit">
-                <div className="relative">
-                  <div className="absolute inset-0 bg-primary/20 blur-lg rounded-full group-hover:bg-primary/30 transition-colors" />
-                  <RepolyzeLogo className="relative size-8 text-primary" />
-                </div>
-                <h2 className="instrument-serif text-2xl text-foreground">
-                  Repolyze
-                </h2>
-              </Link>
-              <p className="text-sm text-muted-foreground jetbrains-mono leading-relaxed">
-                See what matters in your repositories,
-                <br />
-                with clear, actionable insights.
-              </p>
-            </div>
-
-            {/* Navigation Columns Container */}
-            <div className="flex flex-wrap gap-10 sm:gap-16">
-              {/* Connect Column */}
-              <div className="space-y-4">
-                {/* <h3 className="text-sm font-medium text-foreground jetbrains-mono">
-                  Connect
-                </h3> */}
-                <div className="flex items-center gap-2">
-                  <SocialLink
-                    href="https://github.com/OssiumOfficial"
-                    label="GitHub"
-                  >
-                    <GithubIcon className="size-5" />
-                  </SocialLink>
-                  <SocialLink href="https://x.com/ossium_inc" label="Twitter">
-                    <TwitterIcon className="size-5" />
-                  </SocialLink>
-                </div>
-              </div>
-            </div>
+    <footer className="relative z-10 w-full border-t border-white/10 bg-background/80">
+      <div className="container mx-auto flex flex-col gap-4 px-4 py-7 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+        <Link href="/" className="flex items-center gap-2.5">
+          <div className="flex size-8 items-center justify-center rounded-lg border border-primary/25 bg-primary/10 text-primary">
+            <Compass className="size-4" />
           </div>
-
-          {/* Bottom Bar */}
-          <div className="border-t border-primary/10 py-6">
-            <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-              <p className="text-xs text-muted-foreground jetbrains-mono text-center sm:text-left">
-                © {new Date().getFullYear()} <Link href="https://ossium.live" className="hover:underline">Ossium Inc.</Link> All rights reserved.
-              </p>
-              <div className="flex items-center gap-4">
-                <Link href="/terms" className="text-xs text-muted-foreground hover:text-foreground transition-colors jetbrains-mono">
-                  Terms
-                </Link>
-                <Link href="/privacy" className="text-xs text-muted-foreground hover:text-foreground transition-colors jetbrains-mono">
-                  Privacy
-                </Link>
-                <span className="text-xs text-muted-foreground jetbrains-mono">
-                  - This site is powered by{" "}
-                  <a
-                    href="https://www.netlify.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-foreground transition-colors underline underline-offset-2"
-                  >
-                    Netlify
-                  </a>
-                </span>
-              </div>
-            </div>
+          <div>
+            <p className="text-sm font-semibold text-foreground">CodeAtlas</p>
+            <p className="text-xs text-muted-foreground">
+              Navigate any codebase in minutes.
+            </p>
           </div>
+        </Link>
+
+        <div className="flex items-center gap-4 text-xs text-muted-foreground">
+          <Link href="/terms" className="transition-colors hover:text-foreground">
+            Terms
+          </Link>
+          <Link href="/privacy" className="transition-colors hover:text-foreground">
+            Privacy
+          </Link>
         </div>
       </div>
     </footer>
-  );
-}
-
-function SocialLink({
-  href,
-  children,
-  label,
-}: {
-  href: string;
-  children: React.ReactNode;
-  label: string;
-}) {
-  return (
-    <Link
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={cn(
-        buttonVariants({
-          variant: "ghost",
-          size: "icon",
-        })
-      )}
-      aria-label={label}
-    >
-      {children}
-    </Link>
   );
 }

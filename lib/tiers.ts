@@ -83,16 +83,16 @@ export function getGateMessage(
 
   if (tier === "anonymous") {
     return {
-      title: "Sign in to unlock",
-      description: "Create a free account to get 3 daily analyses, issue creation, and full exports.",
+      title: "Workspace unavailable",
+      description: "This view is temporarily unavailable for the current session.",
       action: "login",
     };
   }
 
   // Free user trying to access pro feature
   return {
-    title: "Upgrade to Pro",
-    description: "Get AI-powered insights, data flow diagrams, and 44 daily analyses.",
+    title: "Workspace unavailable",
+    description: "This view is temporarily unavailable for the current session.",
     action: "upgrade",
   };
 }

@@ -8,7 +8,7 @@ interface SharePageProps {
   }>;
 }
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL!;
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://codeatlas.dev";
 
 async function getGitHubData(owner: string, repo: string) {
   try {
@@ -51,8 +51,8 @@ export async function generateMetadata({
 
   if (!repo || repo.length < 2) {
     return {
-      title: "Not Found | Repolyze",
-      description: "Repository not found on Repolyze.",
+      title: "Not Found | CodeAtlas",
+      description: "Repository not found on CodeAtlas.",
     };
   }
 
@@ -62,12 +62,12 @@ export async function generateMetadata({
 
   const github = await getGitHubData(owner, repoName);
 
-  const title = `${repoFullName} - Repository Analysis | Repolyze`;
+  const title = `${repoFullName} - Codebase Atlas | CodeAtlas`;
 
   const description =
     github?.description && github.description.length >= 100
       ? github.description
-      : `Code analysis for ${repoFullName}. Get insights on code quality, architecture, security vulnerabilities, and actionable improvement suggestions on Repolyze.`;
+      : `Navigate ${repoFullName} with AI-generated architecture, dependency, file-structure, and engineering context in CodeAtlas.`;
 
   const ogImageUrl = `${BASE_URL}/api/og?repo=${encodeURIComponent(
     repoName
@@ -83,7 +83,7 @@ export async function generateMetadata({
       title,
       description,
       url: `${BASE_URL}/share/${repoFullName}`,
-      siteName: "Repolyze",
+      siteName: "CodeAtlas",
       type: "website",
       images: [
         {

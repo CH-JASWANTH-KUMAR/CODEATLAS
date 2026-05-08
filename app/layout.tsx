@@ -34,7 +34,7 @@ const instrumentSerif = Instrument_Serif({
   weight: ["400"],
 });
 
-const siteUrl = "https://repolyze.ossium.live";
+const siteUrl = "https://codeatlas.dev";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -49,13 +49,13 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   // Basic Meta Tags
   title: {
-    default: "Repolyze | Analyze any public GitHub repository with AI",
-    template: "%s | Repolyze",
+    default: "CodeAtlas | Navigate any codebase in minutes",
+    template: "%s | CodeAtlas",
   },
   description:
-    "Analyze GitHub repositories with AI to uncover code quality issues, architecture insights, dependencies, and security vulnerabilities in seconds.",
-  applicationName: "Repolyze",
-  authors: [{ name: "Ossium Inc.", url: "https://x.com/ossium_inc" }],
+    "AI-powered onboarding and architecture navigation workspace for developers exploring unfamiliar codebases.",
+  applicationName: "CodeAtlas",
+  authors: [{ name: "CodeAtlas" }],
   generator: "Next.js",
   keywords: [
     "GitHub",
@@ -73,12 +73,12 @@ export const metadata: Metadata = {
     "repository insights",
     "GitHub automation",
     "code health",
-    "Repolyze",
-    "github repo analyzer",
+    "CodeAtlas",
+    "codebase navigation",
   ],
   referrer: "origin-when-cross-origin",
-  creator: "Ossium Inc.",
-  publisher: "Ossium Inc.",
+  creator: "CodeAtlas",
+  publisher: "CodeAtlas",
   category: "Developer Tools",
 
   // Robots
@@ -124,16 +124,16 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: siteUrl,
-    siteName: "Repolyze",
-    title: "Repolyze - Analyze any public GitHub repository with AI",
+    siteName: "CodeAtlas",
+    title: "CodeAtlas - Navigate any codebase in minutes",
     description:
-      "Analyze any GitHub repository with AI. Get instant insights on code quality, architecture, dependencies, and security vulnerabilities.",
+      "AI-powered onboarding and architecture navigation for unfamiliar GitHub repositories.",
     images: [
       {
         url: `${siteUrl}/og-image.png`,
         width: 1200,
         height: 630,
-        alt: "Repolyze - Analyze any public GitHub repository with AI",
+        alt: "CodeAtlas - Navigate any codebase in minutes",
         type: "image/png",
       },
     ],
@@ -142,14 +142,12 @@ export const metadata: Metadata = {
   // Twitter Card
   twitter: {
     card: "summary_large_image",
-    site: "@Ossium Inc.",
-    creator: "@Ossium Inc.",
-    title: "Repolyze - Analyze any public GitHub repository with AI",
+    title: "CodeAtlas - Navigate any codebase in minutes",
     description:
-      "Analyze any GitHub repository with AI. Get instant insights on code quality, architecture, and security.",
+      "AI-powered onboarding and architecture navigation for unfamiliar GitHub repositories.",
     images: {
       url: `${siteUrl}/og-image.png`,
-      alt: "Repolyze - Analyze any public GitHub repository with AI",
+      alt: "CodeAtlas - Navigate any codebase in minutes",
     },
   },
 
@@ -162,7 +160,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "Repolyze",
+    title: "CodeAtlas",
   },
 
   // Format Detection
@@ -183,27 +181,15 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  name: "Repolyze",
+  name: "CodeAtlas",
   description:
-    "AI-powered GitHub repository analysis tool for developers. Get instant insights on code quality, architecture, dependencies, and security vulnerabilities.",
+    "AI-powered onboarding and architecture navigation workspace for developers exploring unfamiliar codebases.",
   url: siteUrl,
   applicationCategory: "DeveloperApplication",
   operatingSystem: "Any",
-  offers: {
-    "@type": "Offer",
-    price: "0",
-    priceCurrency: "USD",
-  },
-  author: {
-    "@type": "Person",
-    name: "Ossium Inc.",
-    url: "https://x.com/ossium_inc",
-    sameAs: ["https://x.com/ossium_inc", "https://twitter.com/ossium_inc"],
-  },
   creator: {
-    "@type": "Person",
-    name: "Ossium Inc.",
-    url: "https://x.com/ossium_inc",
+    "@type": "Organization",
+    name: "CodeAtlas",
   },
   screenshot: `${siteUrl}/og-image.png`,
   featureList: [
@@ -212,13 +198,8 @@ const jsonLd = {
     "Dependency analysis",
     "Security vulnerability detection",
     "Code quality metrics",
-    "Actionable improvement suggestions",
+    "Actionable engineering insights",
   ],
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "5",
-    ratingCount: "1",
-  },
 };
 
 export default function RootLayout({
@@ -249,7 +230,7 @@ export default function RootLayout({
         <AnalysisProvider>
           <ThemeProvider
             attribute="class"
-            defaultTheme="system"
+            defaultTheme="dark"
             enableSystem
             disableTransitionOnChange
           >

@@ -1,8 +1,8 @@
 # public/robots.txt
 
 # *************************************
-# Robots.txt for Repolyze
-# https://repolyze.ossium.live
+# Robots.txt for CodeAtlas
+# https://codeatlas.dev
 # *************************************
 
 # Allow all search engine crawlers
@@ -43,7 +43,7 @@ User-agent: anthropic-ai
 Disallow: /
 
 # Sitemap
-Sitemap: https://repolyze.ossium.live/sitemap.xml
+Sitemap: https://codeatlas.dev/sitemap.xml
 
 # Crawl delay
 Crawl-delay: 1

@@ -104,35 +104,35 @@ const APOLOGY_MESSAGES: { after: number; message: ApologyMessage }[] = [
     after: 15,
     message: {
       emoji: "🙏",
-      text: "We're running on free-tier AI models to keep Repolyze free for everyone. Thanks for your patience — it's worth the wait!",
+      text: "CodeAtlas is building repository context from source, structure, and AI signals. Thanks for your patience.",
     },
   },
   {
     after: 30,
     message: {
       emoji: "💛",
-      text: "Still working! Free AI models can be a bit slow, but we'd rather keep this free than charge you. Hang tight!",
+      text: "Still mapping the repository. Larger codebases can take a little longer to turn into useful architecture context.",
     },
   },
   {
     after: 50,
     message: {
       emoji: "🫶",
-      text: "We know this is taking a while — sorry about that. We use free AI infrastructure so everyone can analyze repos without paying a cent.",
+      text: "This repository needs a deeper pass. CodeAtlas is still collecting the context needed for a useful workspace.",
     },
   },
   {
     after: 75,
     message: {
       emoji: "☕",
-      text: "Grab a coffee — the AI is doing its thing! Running on free models means slower speeds, but it also means Repolyze stays free for you.",
+      text: "The AI is still tracing the codebase. The result should give you a cleaner path through the project.",
     },
   },
   {
     after: 100,
     message: {
       emoji: "🌟",
-      text: "Almost there, we promise! Thank you for being patient with our free-tier setup. Your support means a lot to this open-source project.",
+      text: "Almost there. CodeAtlas is assembling the final architecture, dependency, and insight views.",
     },
   },
 ];

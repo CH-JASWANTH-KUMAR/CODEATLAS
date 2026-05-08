@@ -55,17 +55,17 @@ export function UrlInput({ onAnalyze, isLoading }: UrlInputProps) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
-      className="w-full max-w-2xl mx-auto jetbrains-mono"
+      className="w-full max-w-3xl mx-auto"
     >
       <form onSubmit={handleSubmit} className="space-y-3">
         <div
           className={cn(
-            "relative flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3 p-2 rounded-xl border bg-background/50 backdrop-blur-sm transition-all duration-200",
-            isFocused ? "ring-2 ring-primary/60" : "border-border",
+            "relative flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3 p-2 rounded-xl border border-white/10 bg-card/70 shadow-2xl shadow-black/30 backdrop-blur-xl transition-all duration-300",
+            isFocused && "border-primary/40 ring-2 ring-primary/20 shadow-[0_0_48px_rgba(34,211,238,0.12)]",
             error && "border-destructive/50"
           )}
         >
-          <div className="hidden sm:flex items-center justify-center w-10 h-10 rounded-lg bg-foreground/5 shrink-0">
+          <div className="hidden sm:flex items-center justify-center w-10 h-10 rounded-lg border border-white/10 bg-foreground/5 shrink-0">
             <HugeiconsIcon
               icon={GithubIcon}
               className="w-5 h-5 text-foreground/70"
@@ -76,7 +76,7 @@ export function UrlInput({ onAnalyze, isLoading }: UrlInputProps) {
           <div className="flex-1 flex items-center gap-2">
             <Input
               type="text"
-              placeholder="owner/repo or github.com/owner/repo"
+              placeholder="Paste a GitHub repo, e.g. vercel/next.js"
               value={url}
               onChange={handleChange}
               onFocus={() => setIsFocused(true)}
@@ -85,7 +85,7 @@ export function UrlInput({ onAnalyze, isLoading }: UrlInputProps) {
               className={cn(
                 "flex-1 border-0 bg-transparent shadow-none h-11 outline-none",
                 "text-sm sm:text-base",
-                "placeholder:text-muted-foreground/40",
+                "placeholder:text-muted-foreground/45",
                 "focus-visible:ring-0 focus-visible:ring-offset-0"
               )}
             />
@@ -95,7 +95,7 @@ export function UrlInput({ onAnalyze, isLoading }: UrlInputProps) {
             type="submit"
             disabled={isLoading || !url.trim()}
             className={cn(
-              "rounded-lg h-10 text-sm font-medium shrink-0 w-full sm:w-auto",
+              "rounded-lg h-10 text-sm font-medium shrink-0 w-full sm:w-auto bg-primary text-primary-foreground shadow-[0_0_28px_rgba(34,211,238,0.2)] hover:bg-primary/90",
               "disabled:opacity-40 disabled:cursor-not-allowed",
               "transition-all duration-200 cursor-pointer"
             )}
@@ -116,7 +116,7 @@ export function UrlInput({ onAnalyze, isLoading }: UrlInputProps) {
                   color="currentColor"
                   strokeWidth={1.5}
                 />
-                <span className="sm:inline">Analyze</span>
+                <span className="sm:inline">Build Atlas</span>
                 <HugeiconsIcon
                   icon={ArrowRight01Icon}
                   className="w-3.5 h-3.5 hidden sm:block"
@@ -147,26 +147,26 @@ export function UrlInput({ onAnalyze, isLoading }: UrlInputProps) {
         </AnimatePresence>
 
         <p className="text-xs text-muted-foreground/50 text-center px-4">
-          Enter a GitHub repository (e.g.,{" "}
+          Try a public GitHub repository, for example{" "}
           <span className="relative inline-flex items-center group">
             <button
               type="button"
               onClick={() => {
-                setUrl("ig-imanish/mx-icons");
+                setUrl("vercel/next.js");
                 if (error) setError(null);
               }}
               className="underline underline-offset-2 text-foreground/70 hover:text-foreground transition-colors"
             >
-              ig-imanish/mx-icons
+              vercel/next.js
             </button>
             <span
               role="tooltip"
               className="pointer-events-none absolute left-1/2 top-full z-10 mt-2 -translate-x-1/2 whitespace-nowrap rounded-md border border-border bg-card px-2 py-1 text-[11px] text-foreground/80 shadow-md opacity-0 transition-opacity duration-150 group-hover:opacity-100"
             >
-              click to add this repo for analyzing.
+              click to load this repository.
             </span>
           </span>
-          {" "}or full URL)
+          {" "}or paste a full URL.
         </p>
       </form>
     </motion.div>

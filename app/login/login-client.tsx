@@ -4,7 +4,6 @@ import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import RepolyzeLogo from "@/components/icons/Repolyze-logo";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
@@ -40,7 +39,7 @@ export function LoginClient() {
           <div className="relative h-28 sm:h-32 overflow-hidden">
             <Image
               src="/repolyze-auth-banner.png" // ← put your image in public/
-              alt="Repolyze analysis illustration"
+              alt="CodeAtlas analysis illustration"
               width={100}
               height={100}
               unoptimized
@@ -54,15 +53,15 @@ export function LoginClient() {
             >
               <div className="relative">
                 <div className="absolute inset-0 bg-primary/20 blur-lg rounded-full" />
-                <RepolyzeLogo className="relative size-12 sm:size-15 text-primary" />
+                <Compass className="relative size-12 sm:size-15 text-primary" />
               </div>
             </Link> */}
             <div>
               <h1 className="text-xl sm:text-2xl font-medium instrument-serif tracking-wider">
-                Repolyze Login
+                CodeAtlas
               </h1>
               <p className="text-xs text-muted-foreground mt-1">
-                Sign in to Get unlimited repository analyses
+                Return home to start navigating a repository
               </p>
             </div>
           </CardHeader>

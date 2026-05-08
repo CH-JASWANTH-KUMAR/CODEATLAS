@@ -1,7 +1,7 @@
 {
-  "name": "Repolyze",
-  "short_name": "Repolyze",
-  "description": "Analyze public GitHub repositories with AI to get instant insights on code quality, architecture, dependencies, and security.",
+  "name": "CodeAtlas",
+  "short_name": "CodeAtlas",
+  "description": "Navigate unfamiliar codebases with AI-powered architecture, dependency, and file-structure context.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0a0a0a",

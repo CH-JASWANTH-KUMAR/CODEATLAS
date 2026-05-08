@@ -14,9 +14,9 @@ export const tweets: Tweet[] = [
   },
   {
     id: "1",
-    content: "Welcome to Ossium Inc.",
+    content: "Welcome to CodeAtlas.",
     user: {
-      name: "Ossium Inc.",
+      name: "CodeAtlas",
       username: "ossium_inc",
       avatar:
         "https://pbs.twimg.com/profile_images/2025197371609796608/5K0TR8jH_400x400.jpg",
