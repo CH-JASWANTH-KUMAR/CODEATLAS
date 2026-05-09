@@ -1,7 +1,7 @@
 import { createOpenRouter } from "@openrouter/ai-sdk-provider";
 import { EnvConfig } from "./types";
 
-export const MODEL_ID = "meta-llama/llama-3.3-70b-instruct:free";
+export const MODEL_ID = "groq-llama-3.3-70b-versatile";
 
 export const AI_CONFIG = {
   temperature: 0.7,
@@ -20,11 +20,8 @@ function validateEnvVariables(): EnvConfig {
   const errors: string[] = [];
 
   if (!openRouterApiKey) {
-    errors.push("OPENROUTER_API_KEY is required but not configured");
-  } else if (openRouterApiKey.length < 20) {
-    errors.push("OPENROUTER_API_KEY appears to be invalid (too short)");
+    console.warn("OPENROUTER_API_KEY not configured");
   }
-
   if (!githubToken) {
     console.warn(
       "GITHUB_TOKEN is not configured. API rate limits will be restricted."
@@ -42,7 +39,7 @@ function validateEnvVariables(): EnvConfig {
   console.log("Environment variables validated successfully");
 
   return {
-    OPENROUTER_API_KEY: openRouterApiKey!,
+    OPENROUTER_API_KEY: openRouterApiKey ?? "",
     GITHUB_TOKEN: githubToken,
   };
 }

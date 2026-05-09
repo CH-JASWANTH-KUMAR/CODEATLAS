@@ -10,6 +10,7 @@ import { DataFlowDiagram } from "@/components/data-flow-diagram";
 import { CoreFeaturesPanel } from "@/components/core-features-panel";
 import { KeyConceptsPanel } from "@/components/key-concepts-panel";
 import { OnboardingPanel } from "@/components/onboarding-panel";
+import { AssistantLauncher } from "@/components/assistant-launcher";
 import { DependencyGraph } from "@/components/dependency-graph";
 import { RefactorsPanel } from "@/components/refactors-panel";
 import { AnalysisHeader } from "@/components/analysis-header";
@@ -418,6 +419,7 @@ export function RepoAnalyzer() {
           )}
         </AnimatePresence>
       </div>
+      <AssistantLauncher result={result} isEnabled={isComplete && !!result?.metadata} />
     </div>
   );
 }
