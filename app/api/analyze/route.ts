@@ -199,7 +199,7 @@ export async function POST(request: Request) {
       model,
       prompt,
       temperature: 0.3, // Lower for more precise, grounded analysis
-      maxOutputTokens: 8000, // Increased significantly for deep analysis
+      maxOutputTokens: 10000, // Room for deep analysis plus Smart Onboarding
     });
 
     // Collect AI content for caching while streaming

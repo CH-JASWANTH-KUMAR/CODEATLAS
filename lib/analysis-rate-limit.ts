@@ -26,6 +26,16 @@ export async function checkAnalysisRateLimit(
   const userId = session?.user?.id ?? null;
 
   let tier: UserTier = "anonymous";
+  if (!prisma) {
+  return {
+    allowed: true,
+    remaining: 999,
+    limit: 999,
+    isAuthenticated: false,
+    userId: null,
+    tier: "anonymous",
+  };
+}
 
   if (userId) {
     // Fetch user plan from DB
@@ -80,6 +90,7 @@ export async function recordAnalysisRequest(
   repoUrl: string,
   userId: string | null,
 ): Promise<void> {
+  if (!prisma) return;
   await prisma.analysisRequest.create({
     data: { ip, repoUrl, userId },
   });
@@ -90,6 +101,7 @@ export async function recordAnalysisRequest(
  * Call this periodically (e.g., from a cron or on every Nth request).
  */
 export async function cleanupOldRequests(): Promise<void> {
+  if (!prisma) return;
   const twoDaysAgo = new Date(Date.now() - 2 * 24 * 60 * 60 * 1000);
   await prisma.analysisRequest.deleteMany({
     where: { createdAt: { lt: twoDaysAgo } },

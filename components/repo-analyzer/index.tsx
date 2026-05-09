@@ -9,6 +9,7 @@ import { ArchitectureDiagram } from "@/components/architecture-diagram";
 import { DataFlowDiagram } from "@/components/data-flow-diagram";
 import { CoreFeaturesPanel } from "@/components/core-features-panel";
 import { KeyConceptsPanel } from "@/components/key-concepts-panel";
+import { OnboardingPanel } from "@/components/onboarding-panel";
 import { DependencyGraph } from "@/components/dependency-graph";
 import { RefactorsPanel } from "@/components/refactors-panel";
 import { AnalysisHeader } from "@/components/analysis-header";
@@ -212,6 +213,19 @@ export function RepoAnalyzer() {
                       <AIInsights insights={result.insights} />
                     )}
                   </FeatureGate>
+                </div>
+              </motion.section>
+
+              {/* Smart Onboarding */}
+              <motion.section
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, delay: 0.16 }}
+                className="w-full"
+              >
+                <SectionHeader title="Smart Onboarding" />
+                <div className="mt-4">
+                  <OnboardingPanel onboardingGuide={result.onboardingGuide} />
                 </div>
               </motion.section>
 

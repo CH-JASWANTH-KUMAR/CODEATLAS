@@ -1,7 +1,7 @@
 import { createOpenRouter } from "@openrouter/ai-sdk-provider";
 import { EnvConfig } from "./types";
 
-export const MODEL_ID = "arcee-ai/trinity-large-preview:free";
+export const MODEL_ID = "meta-llama/llama-3.3-70b-instruct:free";
 
 export const AI_CONFIG = {
   temperature: 0.7,
@@ -27,7 +27,7 @@ function validateEnvVariables(): EnvConfig {
 
   if (!githubToken) {
     console.warn(
-      "⚠️  GITHUB_TOKEN is not configured. API rate limits will be restricted."
+      "GITHUB_TOKEN is not configured. API rate limits will be restricted."
     );
   }
 
@@ -39,7 +39,7 @@ function validateEnvVariables(): EnvConfig {
     throw new Error(errorMessage);
   }
 
-  console.log("✅ Environment variables validated successfully");
+  console.log("Environment variables validated successfully");
 
   return {
     OPENROUTER_API_KEY: openRouterApiKey!,

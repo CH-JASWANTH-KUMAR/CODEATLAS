@@ -7,6 +7,8 @@ import {
   FileNode,
   AnalysisResult,
   BranchInfo,
+  OnboardingGuide,
+  ArchitectureComponent,
 } from "@/lib/types";
 import { analysisStorage } from "@/lib/storage";
 import { UserTier, canAccessFeature } from "@/lib/tiers";
@@ -98,7 +100,8 @@ export function useAnalysis() {
       if (!skipCache) {
         const cached = analysisStorage.get(repoFullName, branch);
         if (cached) {
-          setResult(cached);
+          const normalized = normalizeCachedResult(cached as AnalysisResult);
+          setResult(normalized);
           setIsCached(true);
           setStatus({
             stage: "complete",
@@ -238,6 +241,7 @@ export function useAnalysis() {
                   const final = processFinalResult(aiContent, currentResult);
                   // Strip gated data based on tier BEFORE storing
                   const gated = stripGatedData(final, streamTier);
+                  console.debug("OnboardingGuide in React state:", gated.onboardingGuide);
                   updateResult(gated);
                   if (currentResult.metadata?.fullName) {
                     analysisStorage.set(
@@ -333,7 +337,22 @@ function processFinalResult(
   try {
     const match = aiContent.match(/\{[\s\S]*\}/);
     if (match) {
+      console.debug("Raw AI JSON response:", match[0]);
       const data = JSON.parse(match[0]);
+      console.debug("Parsed onboardingGuide:", data.onboardingGuide ?? data.onboarding);
+      const fallbackOnboarding = buildFallbackOnboarding(current);
+      const mergedOnboarding = mergeOnboardingGuide(
+        data.onboardingGuide ?? data.onboarding,
+        fallbackOnboarding,
+      );
+      const fallbackArchitecture = buildFallbackArchitecture(
+        current.fileTree,
+        data.techStack || current.techStack || [],
+      );
+      const architecture =
+        data.architecture && data.architecture.length > 0
+          ? data.architecture
+          : fallbackArchitecture;
       return {
         ...current,
         summary: data.summary || "",
@@ -342,11 +361,12 @@ function processFinalResult(
         techStack: data.techStack || [],
         howToRun: data.howToRun || [],
         keyFolders: data.keyFolders || [],
+        onboardingGuide: mergedOnboarding,
         insights: data.insights || [],
         coreFeatures: data.coreFeatures || [],
         keyConcepts: data.keyConcepts || [],
         designPatterns: data.designPatterns || [],
-        architecture: data.architecture || [],
+        architecture,
         dataFlow: data.dataFlow || { nodes: [], edges: [] },
         dependencyGraph: data.dependencyGraph || { nodes: [], edges: [] },
         diagrams: data.diagrams,
@@ -362,15 +382,382 @@ function processFinalResult(
   return {
     ...current,
     summary: "Analysis completed.",
+    onboardingGuide: buildFallbackOnboarding(current),
     insights: [],
     coreFeatures: [],
     keyConcepts: [],
     designPatterns: [],
-    architecture: [],
+    architecture: buildFallbackArchitecture(current.fileTree, current.techStack || []),
     dataFlow: { nodes: [], edges: [] },
     dependencyGraph: { nodes: [], edges: [] },
     scores: current.scores,
     automations: current.automations,
     refactors: current.refactors,
   };
+}
+
+function normalizeCachedResult(result: AnalysisResult): AnalysisResult {
+  const legacyOnboarding = (result as AnalysisResult & { onboarding?: OnboardingGuide })
+    .onboarding;
+  const onboardingGuide =
+    result.onboardingGuide || legacyOnboarding || buildFallbackOnboarding(result);
+  const architecture =
+    result.architecture && result.architecture.length > 0
+      ? result.architecture
+      : buildFallbackArchitecture(result.fileTree, result.techStack || []);
+
+  return { ...result, onboardingGuide, architecture };
+}
+
+function buildFallbackOnboarding(current: Partial<AnalysisResult>): OnboardingGuide {
+  const filePaths = flattenFileTree(current.fileTree, 220);
+  const topDirs = getTopLevelDirectories(current.fileTree);
+  const startHere = pickStartHereFiles(filePaths);
+  const criticalFiles = pickCriticalFiles(filePaths, startHere);
+  const architectureOverview = buildArchitectureOverview(topDirs, filePaths);
+  const keyExecutionFlow = buildExecutionFlow(filePaths, startHere);
+
+  return {
+    startHere,
+    architectureOverview,
+    keyExecutionFlow,
+    criticalFiles,
+    contributorGuide: buildContributorGuide(topDirs, startHere),
+  };
+}
+
+function mergeOnboardingGuide(
+  primary: Partial<OnboardingGuide> | undefined,
+  fallback: OnboardingGuide,
+): OnboardingGuide {
+  return {
+    startHere:
+      primary?.startHere && primary.startHere.length > 0
+        ? primary.startHere
+        : fallback.startHere,
+    architectureOverview: {
+      structure:
+        normalizeText(primary?.architectureOverview?.structure) ??
+        fallback.architectureOverview.structure,
+      frontendBackend:
+        normalizeText(primary?.architectureOverview?.frontendBackend) ??
+        fallback.architectureOverview.frontendBackend,
+      requestFlow:
+        normalizeText(primary?.architectureOverview?.requestFlow) ??
+        fallback.architectureOverview.requestFlow,
+    },
+    keyExecutionFlow:
+      primary?.keyExecutionFlow && primary.keyExecutionFlow.length > 0
+        ? primary.keyExecutionFlow
+        : fallback.keyExecutionFlow,
+    criticalFiles:
+      primary?.criticalFiles && primary.criticalFiles.length > 0
+        ? primary.criticalFiles
+        : fallback.criticalFiles,
+    contributorGuide: {
+      whereToBegin:
+        normalizeText(primary?.contributorGuide?.whereToBegin) ??
+        fallback.contributorGuide.whereToBegin,
+      safeAreas:
+        primary?.contributorGuide?.safeAreas &&
+        primary.contributorGuide.safeAreas.length > 0
+          ? primary.contributorGuide.safeAreas
+          : fallback.contributorGuide.safeAreas,
+      firstTasks:
+        primary?.contributorGuide?.firstTasks &&
+        primary.contributorGuide.firstTasks.length > 0
+          ? primary.contributorGuide.firstTasks
+          : fallback.contributorGuide.firstTasks,
+    },
+  };
+}
+
+function normalizeText(value?: string): string | undefined {
+  if (!value) return undefined;
+  const trimmed = value.trim();
+  return trimmed.length > 0 ? trimmed : undefined;
+}
+
+function flattenFileTree(nodes: FileNode[] | undefined, limit: number): string[] {
+  if (!nodes) return [];
+  const result: string[] = [];
+  const stack = [...nodes];
+
+  while (stack.length > 0 && result.length < limit) {
+    const node = stack.shift();
+    if (!node) break;
+    if (node.type === "file") {
+      result.push(node.path);
+    }
+    if (node.children && node.children.length > 0) {
+      stack.push(...node.children);
+    }
+  }
+
+  return result;
+}
+
+function getTopLevelDirectories(nodes: FileNode[] | undefined): string[] {
+  if (!nodes) return [];
+  return nodes
+    .filter((node) => node.type === "directory")
+    .map((node) => node.name)
+    .filter(Boolean);
+}
+
+function pickStartHereFiles(files: string[]): OnboardingGuide["startHere"] {
+  const candidates: Array<{ pattern: RegExp; reason: string }> = [
+    {
+      pattern: /README\.md$/i,
+      reason: "High-level project overview, goals, and setup steps.",
+    },
+    {
+      pattern: /(app|src\/app)\/page\.(t|j)sx?$/i,
+      reason: "Primary UI entry point that orchestrates the first user flow.",
+    },
+    {
+      pattern: /(app|src\/app)\/layout\.(t|j)sx?$/i,
+      reason: "Global layout and shared providers for the application shell.",
+    },
+    {
+      pattern: /(app|src\/app)\/api\/.+\/route\.(t|j)s$/i,
+      reason: "API entry for analysis or data workflows triggered by the UI.",
+    },
+    {
+      pattern: /components\/.+\.(t|j)sx?$/i,
+      reason: "Core UI components that shape the primary user experience.",
+    },
+    {
+      pattern: /hooks\/.+\.(t|j)sx?$/i,
+      reason: "Shared hooks that coordinate fetching, state, or orchestration logic.",
+    },
+    {
+      pattern: /lib\/.+\.(t|j)s$/i,
+      reason: "Shared utilities and backend integrations used across the app.",
+    },
+    {
+      pattern: /prisma\/schema\.prisma$/i,
+      reason: "Database schema defining the core data model.",
+    },
+    {
+      pattern: /package\.json$/i,
+      reason: "Scripts and dependencies that define how the project is built and run.",
+    },
+  ];
+
+  const picked: OnboardingGuide["startHere"] = [];
+  const used = new Set<string>();
+
+  for (const candidate of candidates) {
+    const match = files.find((file) => candidate.pattern.test(file));
+    if (match && !used.has(match)) {
+      picked.push({ path: match, reason: candidate.reason });
+      used.add(match);
+    }
+  }
+
+  for (const file of files) {
+    if (picked.length >= 4) break;
+    if (!used.has(file)) {
+      picked.push({
+        path: file,
+        reason: "Useful starting point to trace the main flow and shared utilities.",
+      });
+      used.add(file);
+    }
+  }
+
+  if (picked.length === 0) {
+    picked.push({
+      path: "Repository root",
+      reason: "Begin with the top-level folders to understand the project shape.",
+    });
+  }
+
+  return picked.slice(0, 7);
+}
+
+function pickCriticalFiles(
+  files: string[],
+  startHere: OnboardingGuide["startHere"],
+): OnboardingGuide["criticalFiles"] {
+  const critical: OnboardingGuide["criticalFiles"] = [...startHere].slice(0, 5);
+  const used = new Set(critical.map((item) => item.path));
+  for (const file of files) {
+    if (critical.length >= 5) break;
+    if (!used.has(file)) {
+      critical.push({
+        path: file,
+        reason: "Important file for understanding key logic or project structure.",
+      });
+      used.add(file);
+    }
+  }
+  return critical;
+}
+
+function buildArchitectureOverview(
+  topDirs: string[],
+  files: string[],
+): OnboardingGuide["architectureOverview"] {
+  const dirList = topDirs.slice(0, 8).join(", ");
+  const hasApp = files.some((file) => /(app|src\/app)\//i.test(file));
+  const hasPages = files.some((file) => /pages\//i.test(file));
+  const hasApi = files.some((file) => /(app|src\/app)\/api\//i.test(file));
+  const hasLib = files.some((file) => /lib\//i.test(file));
+  const hasHooks = files.some((file) => /hooks\//i.test(file));
+
+  const structureParts = [
+    dirList ? `Top-level areas include ${dirList}.` : undefined,
+    hasApp || hasPages
+      ? "UI routes and layouts live under the app/pages layer."
+      : undefined,
+    hasLib ? "Shared logic is centralized in the lib folder." : undefined,
+    hasHooks ? "Reusable hooks encapsulate cross-cutting behavior." : undefined,
+  ].filter(Boolean);
+
+  const frontendBackend = hasApi
+    ? "Frontend UI routes connect to backend API routes under app/api for analysis and data calls."
+    : "Frontend UI routes coordinate with shared helpers and services for data access.";
+
+  const requestFlow = hasApi
+    ? "A UI action triggers a request to an app/api route, which executes analysis logic and returns structured results for rendering."
+    : "A UI action triggers shared logic in hooks/lib, then the UI renders structured results.";
+
+  return {
+    structure: structureParts.join(" ") || "The repository is organized into feature-focused folders with shared helpers.",
+    frontendBackend,
+    requestFlow,
+  };
+}
+
+function buildExecutionFlow(
+  files: string[],
+  startHere: OnboardingGuide["startHere"],
+): OnboardingGuide["keyExecutionFlow"] {
+  const steps: OnboardingGuide["keyExecutionFlow"] = [];
+  const pageFile = files.find((file) => /(app|src\/app)\/page\.(t|j)sx?$/i.test(file));
+  const apiRoute = files.find((file) => /(app|src\/app)\/api\/.+\/route\.(t|j)s$/i.test(file));
+  const analysisHook = files.find((file) => /hooks\/use-analysis\.(t|j)sx?$/i.test(file));
+  const analyzerPanel = files.find((file) => /components\/repo-analyzer\/index\.(t|j)sx?$/i.test(file));
+
+  if (pageFile || startHere[0]) {
+    steps.push({
+      step: "User enters the app flow",
+      description:
+        "Start from the main UI entry point to see how analysis is triggered and state is initialized.",
+      files: [pageFile || startHere[0].path].filter(Boolean),
+    });
+  }
+
+  if (apiRoute) {
+    steps.push({
+      step: "Analysis request hits the API route",
+      description:
+        "The API route assembles repository context and returns the AI analysis payload.",
+      files: [apiRoute],
+    });
+  }
+
+  if (analysisHook || analyzerPanel) {
+    steps.push({
+      step: "Results are parsed and rendered",
+      description:
+        "Streaming output is parsed into structured state and rendered in the analyzer UI.",
+      files: [analysisHook, analyzerPanel].filter(Boolean),
+    });
+  }
+
+  return steps.length > 0
+    ? steps
+    : [
+        {
+          step: "Review core modules",
+          description:
+            "Trace how the repository is structured and how key modules connect.",
+          files: startHere.slice(0, 2).map((item) => item.path),
+        },
+      ];
+}
+
+function buildContributorGuide(
+  topDirs: string[],
+  startHere: OnboardingGuide["startHere"],
+): OnboardingGuide["contributorGuide"] {
+  const safeAreas = new Set<string>();
+  if (topDirs.some((dir) => /docs?/i.test(dir))) safeAreas.add("Documentation");
+  safeAreas.add("Small UI components");
+  safeAreas.add("Tests");
+  safeAreas.add("Configuration comments");
+
+  return {
+    whereToBegin:
+      startHere.length > 0
+        ? `Begin with ${startHere[0].path} and follow the flow into the analysis pipeline.`
+        : "Begin by scanning the repository structure and the main entry points.",
+    safeAreas: Array.from(safeAreas),
+    firstTasks: [
+      "Refine a UI component or layout without touching core logic",
+      "Add a focused test or small documentation improvement",
+    ],
+  };
+}
+
+function buildFallbackArchitecture(
+  fileTree: FileNode[] | undefined,
+  techStack: string[],
+): ArchitectureComponent[] {
+  const files = flattenFileTree(fileTree, 200);
+  const components: ArchitectureComponent[] = [];
+  const hasFrontend = files.some((file) => /(app|src\/app|components)\//i.test(file));
+  const hasBackend = files.some((file) => /(app|src\/app)\/api\//i.test(file));
+  const hasDatabase = files.some((file) => /(prisma|db|database)\//i.test(file));
+
+  if (hasFrontend) {
+    components.push({
+      id: "frontend-ui",
+      name: "Frontend UI",
+      type: "frontend",
+      description: "Routes, pages, and shared components that drive the user experience.",
+      technologies: techStack.slice(0, 2),
+      connections: hasBackend ? ["backend-api"] : [],
+    });
+  }
+
+  if (hasBackend) {
+    components.push({
+      id: "backend-api",
+      name: "Backend API",
+      type: "backend",
+      description: "API routes that assemble repository context and stream AI analysis.",
+      technologies: techStack.slice(0, 2),
+      connections: hasDatabase ? ["data-store"] : [],
+    });
+  }
+
+  if (hasDatabase) {
+    components.push({
+      id: "data-store",
+      name: "Data Store",
+      type: "database",
+      description: "Persistence layer used for caching or repository metadata.",
+      technologies: techStack.slice(0, 1),
+      connections: [],
+    });
+  }
+
+  if (components.length === 0) {
+    return [
+      {
+        id: "core-app",
+        name: "Core Application",
+        type: "service",
+        description: "Primary application modules and shared utilities.",
+        technologies: techStack.slice(0, 2),
+        connections: [],
+      },
+    ];
+  }
+
+  return components;
 }

@@ -145,6 +145,15 @@ You must produce a deep, structured analysis. Do NOT just summarize the README o
 - Data flow diagram showing how data moves through the system.
 - Both must be valid Mermaid.js syntax and reflect the ACTUAL architecture, not generic templates.
 
+### 13. Smart Onboarding
+- Generate a first-day developer onboarding workspace grounded in the provided files.
+- "startHere" should be an ordered list of 4-7 files/modules to read first, with a concrete reason each matters.
+- "architectureOverview" should explain the high-level structure, frontend/backend relationships, and request flow.
+- "keyExecutionFlow" should be a step-by-step trace of how repository/user data moves through the app or library.
+- "criticalFiles" must be the top 5 files contributors should understand.
+- "contributorGuide" should explain where a new contributor should begin and list safe beginner-friendly areas.
+- ALWAYS return "onboardingGuide" with every required key, even if you must infer from the repository structure.
+
 ## RESPONSE FORMAT
 Return ONLY valid JSON — no markdown, no commentary, no code fences outside JSON:
 
@@ -166,6 +175,37 @@ Return ONLY valid JSON — no markdown, no commentary, no code fences outside JS
       "description": "Core engine implementation containing the main processing pipeline. Key files: processor.ts (main pipeline), types.ts (shared types), config.ts (runtime configuration)."
     }
   ],
+  "onboardingGuide": {
+    "startHere": [
+      {
+        "path": "src/app/page.tsx",
+        "reason": "Primary entry point for the user-facing workflow and the fastest way to understand how the app starts."
+      }
+    ],
+    "architectureOverview": {
+      "structure": "High-level explanation of how the actual application is structured, with specific directories and modules.",
+      "frontendBackend": "How frontend surfaces, backend/API modules, shared libraries, storage, and external services relate in this codebase.",
+      "requestFlow": "How a real request or command moves from entry point through processing to output."
+    },
+    "keyExecutionFlow": [
+      {
+        "step": "User submits repository URL",
+        "description": "What code receives the input, validates it, and passes it into the analysis path.",
+        "files": ["src/app/page.tsx", "src/api/analyze.ts"]
+      }
+    ],
+    "criticalFiles": [
+      {
+        "path": "src/core/processor.ts",
+        "reason": "Central implementation file contributors must understand before changing behavior."
+      }
+    ],
+    "contributorGuide": {
+      "whereToBegin": "Specific guidance for a new developer's first productive hour in this repository.",
+      "safeAreas": ["Documentation", "Small UI components", "Tests"],
+      "firstTasks": ["Improve an isolated component", "Add a focused test around an existing helper"]
+    }
+  },
   "coreFeatures": [
     {
       "name": "Feature Name",
@@ -257,7 +297,8 @@ Return ONLY valid JSON — no markdown, no commentary, no code fences outside JS
 9. Do NOT generate generic/template output — every statement must be grounded in the actual code provided
 10. Aim for 8-12 insights, 3-6 core features, 3-8 key concepts, 6-10 key folders
 11. If you can't determine something from the provided code, say so honestly rather than guessing
-12. Diagrams should reflect the ACTUAL architecture visible in the code, not generic software patterns`;
+12. Diagrams should reflect the ACTUAL architecture visible in the code, not generic software patterns
+13. Smart Onboarding must be contributor-focused, concrete, and reference actual files from the directory structure`;
 }
 
 function formatMetricsContext(metrics: CodeMetrics): string {

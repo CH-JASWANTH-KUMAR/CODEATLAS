@@ -159,6 +159,33 @@ export interface KeyFolder {
   description: string;
 }
 
+export interface OnboardingFile {
+  path: string;
+  reason: string;
+}
+
+export interface OnboardingExecutionStep {
+  step: string;
+  description: string;
+  files?: string[];
+}
+
+export interface OnboardingGuide {
+  startHere: OnboardingFile[];
+  architectureOverview: {
+    structure: string;
+    frontendBackend: string;
+    requestFlow: string;
+  };
+  keyExecutionFlow: OnboardingExecutionStep[];
+  criticalFiles: OnboardingFile[];
+  contributorGuide: {
+    whereToBegin: string;
+    safeAreas: string[];
+    firstTasks?: string[];
+  };
+}
+
 export interface MermaidDiagram {
   type: "flowchart" | "sequenceDiagram" | "classDiagram" | "graph";
   title: string;
@@ -183,6 +210,7 @@ export interface AnalysisResult {
   targetAudience?: string;
   howToRun?: string[];
   keyFolders?: KeyFolder[];
+  onboardingGuide?: OnboardingGuide;
   scores?: ScoreMetrics;
   insights?: AIInsight[];
   coreFeatures?: CoreFeature[];
